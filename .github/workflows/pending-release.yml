@@ -1,0 +1,25 @@
+name: Pending Release
+
+on:
+  push:
+    branches:
+      - release/**
+
+permissions: {}
+
+jobs:
+  create_release:
+    name: Create Release
+    if: ${{ github.event.created }}
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      # The action derives the tag (e.g. release/1.1.0 -> v1.1.0) from the branch name.
+      # Release notes list all commits since the latest v* tag reachable from the branch.
+      - name: Create GitHub Release
+        uses: episerver/cms-github-actions/create-github-release@v2
+        with:
+          target-branch: ${{ github.ref_name }}

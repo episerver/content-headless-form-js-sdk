@@ -4,7 +4,7 @@
 		<NoWarn>NU5100;NU1803;NU1605;NU1504;</NoWarn>
 		<CmsUIVersion>13.1.3</CmsUIVersion>
 		<CmsCoreVersion>13.1.3</CmsCoreVersion>
-		<HeadlessFormVersion>2.0.0-ci-720</HeadlessFormVersion>
+		<HeadlessFormVersion>2.0.0</HeadlessFormVersion>
 		<FormVersion>6.0.1</FormVersion>
 		<ContentApiVersion>13.0.0</ContentApiVersion>
 	</PropertyGroup>

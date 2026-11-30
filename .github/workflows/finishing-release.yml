@@ -1,0 +1,30 @@
+name: Finishing release
+
+on:
+  push:
+    branches:
+      - master
+
+permissions: {}
+
+jobs:
+  finish_release:
+    name: Finish Release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v2
+        id: app-token
+        with:
+          app-id: ${{ secrets.CMS_CI_AUTOMATION_APPID }}
+          private-key: ${{ secrets.CMS_CI_AUTOMATION_PRIVATEKEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: |
+            content-headless-form-js-sdk
+
+      - name: Create PR to merge master into develop
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh pr create --base develop --head master --title "Merge master into develop" --body "This PR merges the changes from master back into develop to finish release."
